@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Wi-Fi Locker</title>
+<meta name="description" content="Privacy policy for Wi-Fi Locker for Windows by QANDIX. Nothing is sent anywhere: what the app reads and saves stays on your PC.">
+<link rel="canonical" href="https://qandix.com/privacy-wifi-locker.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='58' r='12' fill='%23F0A63A'/%3E%3Cpath d='M26 46a34 34 0 0 1 48 0M14 34a51 51 0 0 1 72 0' stroke='%23F0A63A' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{--bg:#0E1116;--surface:#161B22;--border:#2A3240;--ink:#E7ECF2;--muted:#97A2B0;--accent:#F0A63A;--accent-text:#F0A63A}
+  @media (prefers-color-scheme: light){:root{--bg:#F5F7F9;--surface:#FFFFFF;--border:#DCE2E8;--ink:#161B22;--muted:#5B6672;--accent:#E89B2B;--accent-text:#9E5E00}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;
+       font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  .wrap{max-width:840px;margin:0 auto;padding:28px 22px 70px}
+  a{color:var(--accent-text)}
+  .home{font-size:13.5px;text-decoration:none;font-weight:600}
+  h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:26px 0 4px}
+  h2{font-size:19px;font-weight:700;margin:30px 0 8px}
+  p{margin:8px 0;font-size:14.5px}
+  code{font-family:Consolas,ui-monospace,monospace;font-size:13px;background:var(--surface);
+       border:1px solid var(--border);border-radius:5px;padding:1px 5px}
+  .tablewrap{overflow-x:auto;margin:10px 0}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+  th,td{border:1px solid var(--border);padding:8px 11px;text-align:left;vertical-align:top}
+  th{background:var(--surface);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="/">← QANDIX</a>
+<h1>Privacy Policy — Wi-Fi Locker</h1>
+<p><b>Product:</b> Wi-Fi Locker for Windows (Microsoft Store)<br>
+<b>Developer:</b> QANDIX<br>
+<b>Contact:</b> <a href="mailto:support@qandix.com">support@qandix.com</a><br>
+<b>Last updated:</b> 2026-12-29</p>
+<h2>Summary</h2>
+<p>Wi-Fi Locker keeps your PC connected to the Wi-Fi access point you choose. Everything it reads or saves stays on your PC. It has no account, no advertising and no analytics, and it sends nothing to QANDIX or anyone else.</p>
+<h2>1. What the App reads</h2>
+<p>To show the nearby access points and keep you on the one you locked, the App reads from Windows:</p>
+<div class="tablewrap">
+<table>
+<tr><th>What</th><th>Why</th></tr>
+<tr><td>Nearby Wi-Fi networks: network name (SSID), access point address (BSSID), band, channel, radio type, security type, signal strength, and — when the access point announces them — its number of connected devices and how busy its channel is</td><td>To list the access points you can choose from and lock to, and to help you pick a good one</td></tr>
+<tr><td>The network you are connected to (the same details, plus link speed and the Wi-Fi profile in use) and your Wi-Fi adapter's name and state</td><td>To show the connection and to tell whether the lock is holding</td></tr>
+<tr><td>The names of your saved Wi-Fi profiles (not their passwords)</td><td>To connect through the profile you already have; the App never reads or stores Wi-Fi passwords and never creates or changes a profile</td></tr>
+<tr><td>Your PC's local IP address on the Wi-Fi adapter</td><td>To tell when a reconnection is complete</td></tr>
+</table>
+</div>
+<p>The App reads all of this from Windows itself — its Wi-Fi interface, or the <code>netsh</code> tool that comes with Windows. It does not contact the access points or any other device.</p>
+<p><b>Location permission.</b> Windows treats the list of nearby access points as location information, because access point addresses can be used to estimate where a PC is. That is why Windows may ask you to allow Location for Wi-Fi Locker. Allowing it is optional: without it, the App still works, only more slowly, because it then reads the list through <code>netsh</code>. The App uses this permission only to see the access points. It does not work out, store or send your location, and it does not use GPS.</p>
+<h2>2. What the App changes</h2>
+<p>Only what you ask for: when you lock to an access point, the App tells Windows to connect to that access point and to return to it if the connection moves elsewhere. Unlocking hands the choice back to Windows. <b>Start at logon</b> is switched on the first time you run the App, so a lock keeps working after a restart; Windows then starts the App in the notification area when you sign in. You can switch it off in the App (Tools → Settings, or the tray menu) or in Windows Settings → Apps → Startup. While the App is running, including in the notification area, it records each change of Wi-Fi connection in its connection history (section 3).</p>
+<h2>3. What the App stores, and where</h2>
+<p>The App keeps these files in its own folder on your PC, which Windows creates for the App (the folder <code>LocalState\WlanBssidLock</code> inside Wi-Fi Locker's own package folder under <code>%LOCALAPPDATA%\Packages</code>). <b>File → Open config / log folder</b> opens it.</p>
+<div class="tablewrap">
+<table>
+<tr><th>File</th><th>What it holds</th><th>Size limit</th></tr>
+<tr><td><code>config.json</code></td><td>The access point you locked (network name, access point address, profile name, adapter) and your window options</td><td>a few KB</td></tr>
+<tr><td><code>enforce-state.json</code></td><td>When the App last re-applied the lock and how many attempts in a row failed</td><td>a few bytes</td></tr>
+<tr><td><code>connections.csv</code></td><td>Connection history: time, network name, access point address, band, channel, signal, how long each connection lasted and why it ended</td><td>1 MB, then up to 3 older files</td></tr>
+<tr><td><code>backend.log</code></td><td>What the App did when you locked, unlocked or changed a setting, with timings</td><td>1 MB, then one older file</td></tr>
+<tr><td><code>errors.jsonl</code></td><td>Errors the App met: error code, time, what the App was doing and the technical detail, so a problem can be explained. Your Windows user name is removed from any file path in it</td><td>1 MB, then up to 3 older files</td></tr>
+<tr><td><code>crash.log</code></td><td>Technical details of an unexpected App failure, if one happens</td><td>256 KB, then one older file</td></tr>
+<tr><td><code>perf-report.txt</code>, <code>perf-backend.txt</code></td><td>Speed measurements, written only if the App is started with the <code>--perf-test</code> command-line option (a developer test that ordinary use never runs)</td><td>grows only when that test is run</td></tr>
+</table>
+</div>
+<p>These files can contain network names and access point addresses of networks near you. They are not encrypted, but they sit in your Windows user profile, where other users of the PC cannot read them without administrator rights.</p>
+<p><b>Nothing leaves your PC on its own.</b> The App has no code that sends data over the internet. A file leaves your PC only if you send it yourself, for example after <b>Export list to CSV</b>, or when you attach a log to an email to support.</p>
+<p><b>Removing your data.</b> When you uninstall Wi-Fi Locker, Windows deletes this folder and everything in it. You can also delete the files yourself at any time.</p>
+<h2>4. Purchase</h2>
+<p>Wi-Fi Locker is a one-time purchase through the Microsoft Store. Payment is handled entirely by Microsoft under the Microsoft Privacy Statement (<a href="https://privacy.microsoft.com" rel="noopener">https://privacy.microsoft.com</a>). QANDIX does not receive your payment details.</p>
+<h2>5. Children</h2>
+<p>The App is a network utility for general audiences. It collects no personal information from anyone, including children.</p>
+<h2>6. Changes to this policy</h2>
+<p>If a future version reads, stores or sends something this policy does not describe, this page will be updated before that version is published, and the date above will change.</p>
+<h2>7. Contact</h2>
+<p>Questions about this policy:</p>
+<p><b>Email:</b> <a href="mailto:support@qandix.com">support@qandix.com</a></p>
+</div>
+</body>
+</html>

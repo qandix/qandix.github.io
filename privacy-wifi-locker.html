@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Wi-Fi Locker</title>
-<meta name="description" content="Privacy policy for Wi-Fi Locker for Windows by QANDIX. Nothing is sent anywhere: what the app reads and saves stays on your PC.">
+<meta name="description" content="Privacy policy for Wi-Fi Locker for Windows by QANDIX. None of your data is sent anywhere: what the app reads, saves and collects stays on your PC.">
 <link rel="canonical" href="https://qandix.com/privacy-wifi-locker.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='58' r='12' fill='%23F0A63A'/%3E%3Cpath d='M26 46a34 34 0 0 1 48 0M14 34a51 51 0 0 1 72 0' stroke='%23F0A63A' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -34,9 +34,9 @@
 <p><b>Product:</b> Wi-Fi Locker for Windows (Microsoft Store)<br>
 <b>Developer:</b> QANDIX<br>
 <b>Contact:</b> <a href="mailto:support@qandix.com">support@qandix.com</a><br>
-<b>Last updated:</b> 2026-12-29</p>
+<b>Last updated:</b> 2026-12-30</p>
 <h2>Summary</h2>
-<p>Wi-Fi Locker keeps your PC connected to the Wi-Fi access point you choose. Everything it reads or saves stays on your PC. It has no account, no advertising and no analytics, and it sends nothing to QANDIX or anyone else.</p>
+<p>Wi-Fi Locker keeps your PC connected to the Wi-Fi access point you choose. Everything it reads or saves stays on your PC. It has no account, no advertising and no analytics, and it sends none of your data to QANDIX or anyone else. The one feature that gathers a larger set of information about your PC, <b>Tools → Collect Wi-Fi evidence</b>, runs only when you start it, writes its result into a folder on your Desktop that you can open, and sends nothing: you decide whether to share that file and with whom (section 4).</p>
 <h2>1. What the App reads</h2>
 <p>To show the nearby access points and keep you on the one you locked, the App reads from Windows:</p>
 <div class="tablewrap">
@@ -48,12 +48,15 @@
 <tr><td>Your PC's local IP address on the Wi-Fi adapter</td><td>To tell when a reconnection is complete</td></tr>
 </table>
 </div>
-<p>The App reads all of this from Windows itself — its Wi-Fi interface, or the <code>netsh</code> tool that comes with Windows. It does not contact the access points or any other device.</p>
+<p>The App reads all of this from Windows itself — its Wi-Fi interface, or the <code>netsh</code> tool that comes with Windows. It does not contact the access points or any other device, except for the short connectivity test of Collect Wi-Fi evidence, which you start yourself (section 4).</p>
 <p><b>Wi-Fi passwords.</b> The App reads a Wi-Fi password only when you click <b>Show password</b> for one saved network in <b>Tools → Saved networks</b>, and only after you approve the Windows administrator prompt (User Account Control), because Windows gives a saved Wi-Fi password in readable form only to an administrator. A separate administrator copy of the App then reads that one password and shows it in its own small window, hidden until you tick <b>Show password</b>. The password is shown on screen only: the App never stores it, never writes it to a log or an error report, never exports it and never sends it anywhere, and the main App window never receives it. If you click <b>Copy</b> in that window, the password is put on the Windows clipboard marked with the flags Windows uses to keep it out of clipboard history and the cloud clipboard, and it is cleared from the clipboard when you close the window, if it is still there. Passwords of networks managed by your organisation are not shown. Listing your saved networks never asks Windows for a password in readable form: the profile details Windows returns keep the password encrypted, and the App does not keep them.</p>
 <p><b>Location permission.</b> Windows treats the list of nearby access points as location information, because access point addresses can be used to estimate where a PC is. On Windows 11 version 24H2 and later, Windows gives Wi-Fi details — the nearby access points and the one you are connected to — to an app only when <b>Settings → Privacy &amp; security → Location → Let desktop apps access your location</b> is on. Until it is, Wi-Fi Locker cannot show the list or check the lock, and the App tells you so (error WL-WLAN-004). The App uses this permission only to see the access points. It does not work out, store or send your location, and it does not use GPS.</p>
 <h2>2. What the App changes</h2>
-<p>Only what you ask for: when you lock to an access point, the App tells Windows to connect to that access point and to return to it if the connection moves elsewhere. Unlocking hands the choice back to Windows. <b>Start at logon</b> is switched on the first time you run the App, so a lock keeps working after a restart; Windows then starts the App in the notification area when you sign in. You can switch it off in the App (Tools → Settings, or the tray menu) or in Windows Settings → Apps → Startup. While the App is running, including in the notification area, it records each change of Wi-Fi connection in its connection history (section 3).</p>
+<p>Only what you ask for: when you lock to an access point, the App tells Windows to connect to that access point and to return to it if the connection moves elsewhere. Unlocking hands the choice back to Windows.</p>
+<p><b>Start at logon</b> is switched on the first time you run the App, so a lock keeps working after a restart: the App adds a task to Windows Task Scheduler, named <code>Wi-Fi Locker (Store) - </code> followed by your Windows user name, that starts the App in the notification area about 20 seconds after you sign in, as you and without administrator rights. You switch it off in the App (Tools → Settings, or the tray menu), which deletes the task; you can also see or disable it in Task Scheduler. Only if Windows does not allow the task does the App use the Windows startup entry instead, which you can switch off in Windows Settings → Apps → Startup. The App never starts twice at sign-in. While the App is running, including in the notification area, it records each change of Wi-Fi connection in its connection history (section 3).</p>
 <p><b>Saved networks.</b> In <b>Tools → Saved networks</b> the App changes a saved network only when you click a button for it: <b>Forget</b> (after you confirm) asks Windows to delete that saved network, with its password, from this PC — if you are connected through it, Wi-Fi disconnects at once; <b>Auto-connect on / off</b> changes whether Windows joins it by itself, and the App hands the profile back to Windows with only that setting changed; <b>Move up / Move down</b> changes its place in the order Windows tries networks. Networks managed by your organisation are read-only, and the network the lock uses cannot be forgotten until you unlock. If Windows refuses a change because it needs an administrator, the App asks you whether to try again as administrator; Windows then shows its administrator prompt, and nothing changes if you say no. The App never creates a new Wi-Fi profile.</p>
+<p><b>Keep Wi-Fi on and Less roaming</b> (Tools → Settings) change Windows settings for the whole PC, so each asks you first and then needs your approval of the Windows administrator prompt. <b>Keep Wi-Fi on</b> sets the active power plan to never sleep or hibernate on mains power, keeps Wi-Fi connected in standby, and stops Windows from switching the Wi-Fi adapter off to save power. <b>Less roaming</b> sets the Wi-Fi driver's "Roaming Aggressiveness" to its lowest value and restarts the Wi-Fi adapter, so the connection drops for a few seconds. Before changing anything, each saves the values it found, and its <b>Undo</b> button puts them back.</p>
+<p><b>Create shortcut</b> (File menu) puts a <code>Wi-Fi Locker</code> shortcut on your Desktop. <b>Remove from this PC</b> (File menu or the tray menu) deletes the App's Start at logon task, switches off its Windows startup entry and deletes the Desktop shortcut it made, then opens Windows Settings → Apps → Installed apps, where you uninstall the App. Neither touches anything that does not belong to Wi-Fi Locker.</p>
 <h2>3. What the App stores, and where</h2>
 <p>The App keeps these files in its own folder on your PC, which Windows creates for the App (the folder <code>LocalState\WlanBssidLock</code> inside Wi-Fi Locker's own package folder under <code>%LOCALAPPDATA%\Packages</code>). <b>File → Open config / log folder</b> opens it.</p>
 <div class="tablewrap">
@@ -68,16 +71,47 @@
 <tr><td><code>perf-report.txt</code>, <code>perf-backend.txt</code></td><td>Speed measurements, written only if the App is started with the <code>--perf-test</code> command-line option (a developer test that ordinary use never runs)</td><td>grows only when that test is run</td></tr>
 </table>
 </div>
-<p>The list of saved networks and Wi-Fi passwords are not written to any of these files, and the administrator copies of the App (Show password, and a change that needs an administrator) write no file at all. These files can contain network names and access point addresses of networks near you. They are not encrypted, but they sit in your Windows user profile, where other users of the PC cannot read them without administrator rights.</p>
-<p><b>Nothing leaves your PC on its own.</b> The App has no code that sends data over the internet. A file leaves your PC only if you send it yourself, for example after <b>Export list to CSV</b>, or when you attach a log to an email to support.</p>
-<p><b>Removing your data.</b> When you uninstall Wi-Fi Locker, Windows deletes this folder and everything in it. You can also delete the files yourself at any time.</p>
-<h2>4. Purchase</h2>
+<p>The list of saved networks and Wi-Fi passwords are not written to any of these files, and the administrator copies of the App for Show password and for a change to a saved network write no file at all.</p>
+<p>Keep Wi-Fi on and Less roaming change settings for the whole PC, so they keep their files in the folder Windows has for all users, <code>%ProgramData%\WlanBssidLock</code>:</p>
+<div class="tablewrap">
+<table>
+<tr><th>File</th><th>What it holds</th></tr>
+<tr><td><code>power-backup.json</code></td><td>The power and adapter settings found before Keep Wi-Fi on, so Undo can restore them</td></tr>
+<tr><td><code>roaming-backup.json</code></td><td>The Wi-Fi driver's Roaming Aggressiveness value found before Less roaming, so Undo can restore it</td></tr>
+<tr><td><code>last-admin-result-store.json</code></td><td>The result code and message of the last administrator action, so the App can tell you how it went. No network names, no addresses, no passwords</td><td>These files can contain network names and access point addresses of networks near you. They are</td></tr>
+<tr><td>not encrypted, but they sit in your Windows user profile, where other users of the PC cannot read</td></tr>
+<tr><td>them without administrator rights.</td></tr>
+</table>
+</div>
+<p><b>Nothing leaves your PC on its own.</b> The App has no code that sends your data over the internet. A file leaves your PC only if you send it yourself, for example after <b>Export list to CSV</b>, after <b>Collect Wi-Fi evidence</b> (section 4), or when you attach a log to an email to support.</p>
+<p><b>Removing your data.</b> When you uninstall Wi-Fi Locker, Windows deletes the App's own folder and everything in it. You can also delete the files yourself at any time. Windows does not remove what lies outside the App's own folder, so use <b>Remove from this PC</b> before you uninstall: it deletes the Start at logon task and the Desktop shortcut. If you uninstalled first, delete the task named <code>Wi-Fi Locker (Store) - &lt;your user name&gt;</code> in Task Scheduler and the <code>Wi-Fi Locker</code> shortcut on your Desktop yourself. Click <b>Undo</b> for Keep Wi-Fi on and Less roaming before you uninstall if you want the old values back; you can then delete the folder <code>%ProgramData%\WlanBssidLock</code> (it needs administrator rights). Evidence folders and zips on your Desktop (section 4) are yours and are never deleted by the App or by Windows.</p>
+<h2>4. Collect Wi-Fi evidence</h2>
+<p><b>Tools → Collect Wi-Fi evidence</b> gathers, in one zip file, what IT staff need to find the cause of a Wi-Fi problem on this PC. It runs only when you click <b>Start</b> in its window; it changes nothing on the PC unless you tick the option to enlarge the Wi-Fi event logs. It takes about 4 to 33 minutes, depending on the signal monitor time you choose, and you can stop it at any time.</p>
+<p><b>What it collects.</b> It reads all of this from Windows, using tools that come with Windows (such as <code>netsh</code>, <code>ipconfig</code>, <code>systeminfo</code> and PowerShell):</p>
+<div class="tablewrap">
+<table>
+<tr><th>Part</th><th>What it records</th></tr>
+<tr><td>This PC and you</td><td>The PC's name; the Windows user name the App runs as and the users signed in to the PC; Windows version and hardware details; whether the PC is joined to a work domain, Microsoft Entra ID or Intune; the active power plan</td></tr>
+<tr><td>Network</td><td>Every network adapter with its name, model, state and hardware (MAC) address; IP addresses, gateways and routes; VPN connections; proxy settings; DNS policy; the PC's <code>hosts</code> file; the recent DNS cache (names this PC looked up); the addresses and hardware addresses of nearby devices the PC talked to (ARP/neighbour cache)</td></tr>
+<tr><td>Wi-Fi</td><td>The current connection and the Wi-Fi driver's settings; nearby networks and access points (names, addresses, signal); a signal monitor every 5 seconds for the minutes you choose; the names of the saved Wi-Fi networks and their settings, exported <b>without passwords</b>; the networks this PC has joined, and when</td></tr>
+<tr><td>History</td><td>Windows event logs about Wi-Fi, network connections and network errors (up to 30 days); Windows' own Wi-Fi report if one exists</td></tr>
+<tr><td>Certificates</td><td>The list of certificates in your and the PC's personal certificate stores (who issued them, to whom, when they expire, what they are for), used for work Wi-Fi sign-in. Never a private key</td></tr>
+<tr><td>This App</td><td>Its settings, lock state, connection history, power and roaming backups, and its own log</td></tr>
+<tr><td>Your note</td><td>The problem description you type in the window (up to 500 characters)</td></tr>
+<tr><td>Administrator part (only if you tick it and approve the Windows administrator prompt)</td><td>A fresh Windows Wi-Fi report; the Group Policy applied to the PC; the Intune / device management report; the full list of networks this PC has joined. If you also tick it: four Wi-Fi and network event logs of Windows are enlarged to keep a longer history</td></tr>
+</table>
+</div>
+<p><b>Connectivity test.</b> To see where a connection fails, the collector pings your gateway (20 times) and your DNS server (10 times), looks up two names (your work domain and <code>www.msftconnecttest.com</code>), traces the route to your DNS server, and fetches one small test file from <code>http://www.msftconnecttest.com/</code>, the address Windows itself uses to check internet access. This is test traffic only: none of the collected information is in it.</p>
+<p><b>Where it is kept.</b> Everything goes into a new folder on your Desktop named <code>WiFi_&lt;PC name&gt;_&lt;date&gt;_&lt;time&gt;_USER</code> (or <code>_ADMIN</code>), and a zip file of that folder with the same name next to it. When it is done, File Explorer opens with the zip selected. (If your Desktop is not a normal folder, it goes to your Documents folder instead.) Nothing is kept anywhere else, and the folder is not encrypted: it is protected like your other files, by your Windows user account.</p>
+<p><b>Nothing is sent.</b> The App does not upload, e-mail or share the zip, and QANDIX never receives it. You decide whether to give the file to anyone — usually your IT department — and how. Look inside the folder first if you want to see what it contains; every file is plain text, CSV or HTML.</p>
+<p><b>Deleting it.</b> Delete the folder and the zip from your Desktop (and empty the Recycle Bin). Uninstalling the App does not delete them, because they are your files. The App keeps no other copy.</p>
+<h2>5. Purchase</h2>
 <p>Wi-Fi Locker is a one-time purchase through the Microsoft Store. Payment is handled entirely by Microsoft under the Microsoft Privacy Statement (<a href="https://privacy.microsoft.com" rel="noopener">https://privacy.microsoft.com</a>). QANDIX does not receive your payment details.</p>
-<h2>5. Children</h2>
-<p>The App is a network utility for general audiences. It collects no personal information from anyone, including children.</p>
-<h2>6. Changes to this policy</h2>
+<h2>6. Children</h2>
+<p>The App is a network utility for general audiences. QANDIX receives no personal information from anyone, including children: what the App reads stays on the PC where it runs.</p>
+<h2>7. Changes to this policy</h2>
 <p>If a future version reads, stores or sends something this policy does not describe, this page will be updated before that version is published, and the date above will change.</p>
-<h2>7. Contact</h2>
+<h2>8. Contact</h2>
 <p>Questions about this policy:</p>
 <p><b>Email:</b> <a href="mailto:support@qandix.com">support@qandix.com</a></p>
 </div>
